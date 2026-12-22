@@ -66,6 +66,23 @@ export function Login() {
       setLoading(false);
     }
   };
+  if (isGeneral && genericOauth) {
+    return (
+      <div className="flex flex-col flex-1">
+        <div>
+          <h1 className="text-[40px] font-[500] -tracking-[0.8px] text-start cursor-pointer">
+            {t('sign_in', 'Sign In')}
+          </h1>
+        </div>
+        <div className="text-[14px] mt-[32px] mb-[12px]">
+          {t('continue_with', 'Continue With')}
+        </div>
+        <div className="flex flex-col">
+          <OauthProvider />
+        </div>
+      </div>
+    );
+  }
   return (
     <FormProvider {...form}>
       <form className="flex-1 flex" onSubmit={form.handleSubmit(onSubmit)}>

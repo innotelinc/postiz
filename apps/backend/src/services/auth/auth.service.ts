@@ -55,6 +55,10 @@ export class AuthService {
     pixel?: ReturnType<TrackService['identify']>
   ) {
     if (provider === Provider.LOCAL) {
+      throw new Error('SSO only: use Cerulean SSO to sign in');
+    }
+
+    if (provider === Provider.LOCAL) {
       if (process.env.DISALLOW_PLUS && body.email.includes('+')) {
         throw new Error('Email with plus sign is not allowed');
       }
